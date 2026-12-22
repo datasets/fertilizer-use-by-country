@@ -1,0 +1,1033 @@
+{
+  "name": "fertilizer-use-by-country",
+  "title": "Fertilizer Use by Country since 1961",
+  "description": "China has cut its nitrogen fertilizer use by a fifth since 2014, to 25 million tonnes a year, and India has almost caught up with 22 million. Nitrogen, phosphate and potash used in farming by country since 1961, in tonnes and in kilograms per hectare of cropland.",
+  "keywords": [
+    "fertilizer use by country",
+    "fertiliser use by country",
+    "fertilizer consumption by country",
+    "nitrogen fertilizer use",
+    "fertilizer use per hectare",
+    "fertilizer use in Africa",
+    "China fertilizer use",
+    "India fertilizer consumption",
+    "phosphate and potash use",
+    "FAOSTAT fertilizers by nutrient"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0, with FAO's additional database terms of use",
+      "path": "https://www.fao.org/contact-us/terms/db-terms-of-use/en"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FAO, FAOSTAT: Fertilizers by Nutrient, bulk download",
+      "path": "https://bulks-faostat.fao.org/production/Inputs_FertilizersNutrient_E_All_Data_(Normalized).zip"
+    },
+    {
+      "title": "FAO, FAOSTAT: Land Use (cropland area), bulk download",
+      "path": "https://bulks-faostat.fao.org/production/Inputs_LandUse_E_All_Data_(Normalized).zip"
+    },
+    {
+      "title": "FAOSTAT: Fertilizers by Nutrient page",
+      "path": "https://www.fao.org/faostat/en/#data/RFN"
+    }
+  ],
+  "status": "monitored",
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 550,
+    "gate": {
+      "resources": {
+        "fertilizer-use": {
+          "key": [
+            "area_code",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0.02
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "fertilizer-use",
+      "path": "data/fertilizer-use.csv",
+      "title": "Nitrogen, phosphate and potash used in farming, in tonnes and per hectare of cropland, by country and year since 1961",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "area_code",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Country, region or group, as FAO names it."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166-1 three-letter country code. Blank for regions, for former countries and for FAO's China total."
+          },
+          {
+            "name": "area_code",
+            "type": "integer",
+            "description": "FAO's code for the area."
+          },
+          {
+            "name": "area_type",
+            "type": "string",
+            "description": "country (including territories such as Hong Kong), former country (such as the USSR), or region (world, continents, income and trade groups, and FAO's China total, which adds mainland China, Hong Kong, Macao and Taiwan).",
+            "constraints": {
+              "enum": [
+                "country",
+                "former country",
+                "region"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year. Some countries report fertilizer years instead."
+          },
+          {
+            "name": "nitrogen_tonnes",
+            "type": "number",
+            "description": "Tonnes of nitrogen (N) in the mineral fertilizer used in farming. This is the weight of the nutrient, not of the product. Blank where FAO has no figure."
+          },
+          {
+            "name": "phosphate_tonnes",
+            "type": "number",
+            "description": "Tonnes of phosphate (P2O5) in the mineral fertilizer used in farming. This is the weight of the nutrient, not of the product. Blank where FAO has no figure."
+          },
+          {
+            "name": "potash_tonnes",
+            "type": "number",
+            "description": "Tonnes of potash (K2O) in the mineral fertilizer used in farming. This is the weight of the nutrient, not of the product. Blank where FAO has no figure."
+          },
+          {
+            "name": "total_tonnes",
+            "type": "number",
+            "description": "The three nutrients added together, in tonnes. Added up by DataHub; blank if any of the three is missing."
+          },
+          {
+            "name": "nitrogen_kg_per_ha",
+            "type": "number",
+            "description": "Kilograms of nitrogen (N) per hectare of cropland. For countries, FAO's figure, which leaves out fertilizer spread on grassland. For regions, tonnes divided by cropland."
+          },
+          {
+            "name": "phosphate_kg_per_ha",
+            "type": "number",
+            "description": "Kilograms of phosphate (P2O5) per hectare of cropland. For countries, FAO's figure, which leaves out fertilizer spread on grassland. For regions, tonnes divided by cropland."
+          },
+          {
+            "name": "potash_kg_per_ha",
+            "type": "number",
+            "description": "Kilograms of potash (K2O) per hectare of cropland. For countries, FAO's figure, which leaves out fertilizer spread on grassland. For regions, tonnes divided by cropland."
+          },
+          {
+            "name": "total_kg_per_ha",
+            "type": "number",
+            "description": "The three nutrients added together, in kilograms per hectare of cropland. Blank if any of the three is missing."
+          },
+          {
+            "name": "cropland_ha",
+            "type": "number",
+            "description": "Cropland in hectares: arable land plus land under permanent crops such as fruit trees, from FAO's Land Use data."
+          },
+          {
+            "name": "nitrogen_status",
+            "type": "string",
+            "description": "Where FAO got the nitrogen tonnage: official (the government), provisional, estimated, imputed (filled in by FAO), or external (another organization). Blank where there is no figure.",
+            "constraints": {
+              "enum": [
+                "official",
+                "provisional",
+                "estimated",
+                "imputed",
+                "external"
+              ]
+            }
+          },
+          {
+            "name": "phosphate_status",
+            "type": "string",
+            "description": "Where FAO got the phosphate tonnage: official (the government), provisional, estimated, imputed (filled in by FAO), or external (another organization). Blank where there is no figure.",
+            "constraints": {
+              "enum": [
+                "official",
+                "provisional",
+                "estimated",
+                "imputed",
+                "external"
+              ]
+            }
+          },
+          {
+            "name": "potash_status",
+            "type": "string",
+            "description": "Where FAO got the potash tonnage: official (the government), provisional, estimated, imputed (filled in by FAO), or external (another organization). Blank where there is no figure.",
+            "constraints": {
+              "enum": [
+                "official",
+                "provisional",
+                "estimated",
+                "imputed",
+                "external"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "nitrogen-china-india-us",
+      "title": "China's nitrogen fertilizer use has fallen by a fifth since 2014, and India has almost caught up",
+      "description": "Nitrogen in the mineral fertilizer used in farming in mainland China, India and the United States. China's figures since 2019 and the US's since 2023 are FAO's own estimates.",
+      "resources": [
+        "fertilizer-use"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.area_code)",
+            "as": "code"
+          },
+          {
+            "filter": {
+              "field": "code",
+              "oneOf": [
+                41,
+                100,
+                231
+              ]
+            }
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.nitrogen_tonnes) / 1000000",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.code == 41 ? 'China' : datum.code == 100 ? 'India' : datum.code == 231 ? 'United States' : ''",
+            "as": "place"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.4
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Nitrogen used (million tonnes)",
+                  "format": "d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    35
+                  ]
+                }
+              },
+              "color": {
+                "field": "place",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "India",
+                    "United States"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "place",
+                  "title": "Place"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Nitrogen used (million tonnes)",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.place == 'China'"
+              },
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "y1"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.y1"
+              },
+              {
+                "calculate": "format(datum.v, '.0f') + ''",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -12,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Nitrogen used (million tonnes)",
+                  "format": "d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    35
+                  ]
+                }
+              },
+              "color": {
+                "field": "place",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "India",
+                    "United States"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              },
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.place == 'India'"
+              },
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "y1"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.y1"
+              },
+              {
+                "calculate": "format(datum.v, '.0f') + ''",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": 36,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Nitrogen used (million tonnes)",
+                  "format": "d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    35
+                  ]
+                }
+              },
+              "color": {
+                "field": "place",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "India",
+                    "United States"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              },
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.place == 'United States'"
+              },
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "y1"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.y1"
+              },
+              {
+                "calculate": "format(datum.v, '.0f') + ''",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -10,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Nitrogen used (million tonnes)",
+                  "format": "d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    35
+                  ]
+                }
+              },
+              "color": {
+                "field": "place",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "India",
+                    "United States"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              },
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.place == 'China'"
+              },
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "v",
+                    "as": "top"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.v == datum.top"
+              },
+              {
+                "calculate": "format(datum.v, '.0f') + ' in ' + datum.yr",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dy": -12,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Nitrogen used (million tonnes)",
+                  "format": "d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    35
+                  ]
+                }
+              },
+              "color": {
+                "field": "place",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "India",
+                    "United States"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              },
+              "text": {
+                "field": "label"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "per-hectare-africa-south-america",
+      "title": "Africa uses 26 kg of fertilizer per hectare of cropland; South America, once nearly as low, uses 190",
+      "description": "Nitrogen, phosphate and potash together, in kilograms per hectare of cropland. In 1961 Africa used 4 kg and South America 8.",
+      "resources": [
+        "fertilizer-use"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.area_code)",
+            "as": "code"
+          },
+          {
+            "filter": {
+              "field": "code",
+              "oneOf": [
+                5207,
+                5000,
+                5100
+              ]
+            }
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.total_kg_per_ha) / 1",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.code == 5207 ? 'South America' : datum.code == 5000 ? 'World' : datum.code == 5100 ? 'Africa' : ''",
+            "as": "place"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.4
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Fertilizer per hectare of cropland (kg)",
+                  "format": "d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    220
+                  ]
+                }
+              },
+              "color": {
+                "field": "place",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "South America",
+                    "World",
+                    "Africa"
+                  ],
+                  "range": [
+                    "#2563eb",
+                    "#8b929d",
+                    "#111827"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "place",
+                  "title": "Place"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Fertilizer per hectare of cropland (kg)",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.place == 'South America'"
+              },
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "y1"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.y1"
+              },
+              {
+                "calculate": "format(datum.v, '.0f') + ' kg'",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -28,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Fertilizer per hectare of cropland (kg)",
+                  "format": "d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    220
+                  ]
+                }
+              },
+              "color": {
+                "field": "place",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "South America",
+                    "World",
+                    "Africa"
+                  ],
+                  "range": [
+                    "#2563eb",
+                    "#8b929d",
+                    "#111827"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              },
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.place == 'World'"
+              },
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "y1"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.y1"
+              },
+              {
+                "calculate": "format(datum.v, '.0f') + ' kg'",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -14,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Fertilizer per hectare of cropland (kg)",
+                  "format": "d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    220
+                  ]
+                }
+              },
+              "color": {
+                "field": "place",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "South America",
+                    "World",
+                    "Africa"
+                  ],
+                  "range": [
+                    "#2563eb",
+                    "#8b929d",
+                    "#111827"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              },
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.place == 'Africa'"
+              },
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "y1"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.y1"
+              },
+              {
+                "calculate": "format(datum.v, '.0f') + ' kg'",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -12,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Fertilizer per hectare of cropland (kg)",
+                  "format": "d",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    220
+                  ]
+                }
+              },
+              "color": {
+                "field": "place",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "South America",
+                    "World",
+                    "Africa"
+                  ],
+                  "range": [
+                    "#2563eb",
+                    "#8b929d",
+                    "#111827"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              },
+              "text": {
+                "field": "label"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
