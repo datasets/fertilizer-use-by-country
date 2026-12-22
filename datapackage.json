@@ -1,7 +1,7 @@
 {
   "name": "fertilizer-use-by-country",
   "title": "Fertilizer Use by Country since 1961",
-  "description": "China has cut its nitrogen fertilizer use by a fifth since 2014, to 25 million tonnes a year, and India has almost caught up with 22 million. Nitrogen, phosphate and potash used in farming by country since 1961, in tonnes and in kilograms per hectare of cropland.",
+  "description": "China has cut its nitrogen fertilizer use by about a fifth since 2014, to an estimated 25 million tonnes a year, and India is closing in with 22 million. Nitrogen, phosphate and potash used in farming by country since 1961, in tonnes and in kilograms per hectare of cropland.",
   "keywords": [
     "fertilizer use by country",
     "fertiliser use by country",
@@ -193,8 +193,8 @@
   "views": [
     {
       "name": "nitrogen-china-india-us",
-      "title": "China's nitrogen fertilizer use has fallen by a fifth since 2014, and India has almost caught up",
-      "description": "Nitrogen in the mineral fertilizer used in farming in mainland China, India and the United States. China's figures since 2019 and the US's since 2023 are FAO's own estimates.",
+      "title": "China's nitrogen fertilizer use has fallen by about a fifth since 2014, and India is closing in",
+      "description": "Nitrogen in the mineral fertilizer used in farming in mainland China, India and the United States. China's figures for 2002 to 2006 and since 2019, and the US's since 2023, are FAO's own estimates.",
       "resources": [
         "fertilizer-use"
       ],
@@ -655,7 +655,7 @@
     },
     {
       "name": "per-hectare-africa-south-america",
-      "title": "Africa uses 26 kg of fertilizer per hectare of cropland; South America, once nearly as low, uses 190",
+      "title": "Africa uses 26 kg of fertilizer per hectare of cropland; South America, once also in single figures, uses 190",
       "description": "Nitrogen, phosphate and potash together, in kilograms per hectare of cropland. In 1961 Africa used 4 kg and South America 8.",
       "resources": [
         "fertilizer-use"

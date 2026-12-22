@@ -1,4 +1,4 @@
-China has cut its nitrogen fertilizer use by a fifth since 2014, from 31 million tonnes a year to 25 million. India's has risen by almost a third over the same years, to 22 million. This dataset gives the nitrogen, phosphate and potash used in farming in 201 countries and territories since 1961, from the UN Food and Agriculture Organization (FAO).
+China has cut its nitrogen fertilizer use by about a fifth since 2014, from 31 million tonnes a year to an estimated 25 million. India used about half as much as China then. Now it uses 22 million tonnes, nine-tenths as much. This dataset gives the nitrogen, phosphate and potash used in farming in 201 countries and territories since 1961, from the UN Food and Agriculture Organization (FAO).
 
 The world used 115 million tonnes of nitrogen in 2024, ten times as much as in 1961.
 
@@ -17,11 +17,12 @@ Tonnes are the weight of the nutrient, not of the bag: a tonne of urea counts as
 
 ## Caveats
 
-- **Many recent figures are estimates, and some just repeat the year before.** Only 38 of 199 countries have an official nitrogen figure for 2024. China's are official up to 2018, when use was already 9% below the peak. For 47 countries, including the US and Pakistan, 2024 is the same as 2023.
+- **Many recent figures are estimates, and some just repeat the year before.** Only 38 of 199 countries have an official nitrogen figure for 2024. China's last official figure is for 2018, when use was already 9% below the peak; [China's own yearbook](https://www.stats.gov.cn/sj/ndsj/2025/html/C12-05.jpg) shows all fertilizer down 17% between 2014 and 2024. For 47 countries, including the US and Pakistan, 2024 is the same as 2023.
 - **Don't use this to measure Sri Lanka's [2021 ban on fertilizer imports](https://www.aljazeera.com/news/2021/10/20/sri-lanka-organic-farming-tea-export-suffers).** FAO has one imputed figure, repeated for 2021, 2022 and 2023.
 - **China** here means mainland China. FAO's China total, which adds Hong Kong, Macao and Taiwan, is marked as a `region`, like the continents. Filter on `area_type` to avoid double counting.
 - **Per-hectare figures leave out grassland for countries but not for regions.** For [21 countries](https://essd.copernicus.org/articles/16/525/2024/) FAO assumes part of the nitrogen goes on grass: a fifth in the US, over 90% in New Zealand.
-- **Leave out tiny farm sectors when ranking per hectare.** Kuwait comes top, with 14,000 hectares of cropland. Among countries with at least a million, Egypt leads with 460 kg.
+- **Leave out tiny farm sectors when ranking per hectare.** Kuwait comes top, with 14,000 hectares of cropland. Among countries with at least a million, Egypt leads with an estimated 460 kg.
+- **Our 2024 rates for regions differ from FAO's.** We divide FAO's tonnes by its cropland, which gives 124 kg per hectare for the world and 26 for Africa. FAO publishes 122 and 24, which do not match its own tonnes and cropland.
 - **Former countries** such as the USSR stop when they split up.
 
 ## Source and licence
